@@ -1,5 +1,7 @@
 /* Shutter Card — animated roller shutter card with styles: futuristic, industrial, sport, glass, cyber */
-const SHC_VERSION = "0.1.0";
+const SHC_VERSION = "0.1.2";
+const SHC_ESC = v => String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const SHC_HAS = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
 (()=>{ if(!document.getElementById('apc-font')){ const l=document.createElement('link'); l.id='apc-font'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap'; document.head.appendChild(l); } })();
 const SHC_T = {
   it:{open:'Aperta',closed:'Chiusa',opening:'In apertura',closing:'In chiusura',partial:'Aperta al',unavailable:'Non disponibile',up:'Apri',stop:'Stop',down:'Chiudi'},
@@ -45,7 +47,7 @@ class ShutterCard extends HTMLElement {
   getGridOptions(){ return {columns:6, rows:'auto'}; }
   set hass(h){
     this._h=h; const c=this.c, st=h.states[c.entity]; if(!st) return;
-    const T=SHC_T[c.lang]||SHC_T.it, S=SHC_STYLES[c.style]||SHC_STYLES.futuristic;
+    const T=SHC_HAS(SHC_T,c.lang)?SHC_T[c.lang]:SHC_T.it, S=SHC_HAS(SHC_STYLES,c.style)?SHC_STYLES[c.style]:SHC_STYLES.futuristic;
     const state=st.state, pos=st.attributes.current_position!=null?Number(st.attributes.current_position):(state==='closed'?0:100);
     const night=h.states['sun.sun']&&h.states['sun.sun'].state==='below_horizon';
     const moving=state==='opening'||state==='closing';
@@ -87,7 +89,7 @@ class ShutterCard extends HTMLElement {
       @keyframes tw{50%{opacity:.2}} .star{animation:tw 2.5s ease-in-out infinite}
     </style><ha-card><span class="hz"></span>
       <div class="row"><div class="art">${this.win(S,pos,night,moving,state)}</div>
-      <div class="info"><div class="nm">${name}</div><div class="pc"><span id="pv">${Math.round(pos)}</span><small>%</small></div><div class="lb ${moving?'mv':''}">${label}${!moving&&pos>0&&pos<100?' '+Math.round(pos)+'%':''}</div>
+      <div class="info"><div class="nm">${SHC_ESC(name)}</div><div class="pc"><span id="pv">${Math.round(pos)}</span><small>%</small></div><div class="lb ${moving?'mv':''}">${label}${!moving&&pos>0&&pos<100?' '+Math.round(pos)+'%':''}</div>
         <div class="bts"><button class="b" data-a="up" title="${T.up}">▲</button><button class="b" data-a="stop" title="${T.stop}">■</button><button class="b" data-a="down" title="${T.down}">▼</button></div></div></div>
       <input type="range" min="0" max="100" step="1" value="${Math.round(pos)}">
     </ha-card>`;
