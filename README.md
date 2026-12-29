@@ -1,12 +1,12 @@
-# Shutter Card
+# Shutter Control Card
 
-[![Release](https://img.shields.io/github/v/release/airox2001/shutter-card)](https://github.com/airox2001/shutter-card/releases)
-[![License: MIT](https://img.shields.io/github/license/airox2001/shutter-card)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/airox2001/shutter-control-card)](https://github.com/airox2001/shutter-control-card/releases)
+[![License: MIT](https://img.shields.io/github/license/airox2001/shutter-control-card)](LICENSE)
 
 An animated Home Assistant card for **roller shutters** (any `cover` entity), in **five styles**:
 futuristic, industrial, sport, glass and cyber.
 
-![Shutter Card in its five styles, by day](images/styles.png)
+![Shutter Control Card in its five styles, by day](images/styles.png)
 
 *Italiano più sotto ⬇️*
 
@@ -38,19 +38,33 @@ The card reads this from `sun.sun`, which Home Assistant has by default.
 
 ## Installation
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *Shutter Card* and install it.
-If it is not in the catalog yet, use **Add from link** with `https://github.com/airox2001/shutter-card` (type: Dashboard).
+**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *Shutter Control Card* and install it.
+If it is not in the catalog yet, use **Add from link** with `https://github.com/airox2001/shutter-control-card` (type: Dashboard).
 
-**HACS (2026.10 and older):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/shutter-card`, category **Dashboard**, then install *Shutter Card*.
+**HACS (2026.10 and older):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/shutter-control-card`, category **Dashboard**, then install *Shutter Control Card*.
 
-**Manual:** copy `shutter-card.js` to `/config/www/` and add the resource `/local/shutter-card.js` (JavaScript module) in Settings → Dashboards → Resources.
+**Manual:** copy `shutter-control-card.js` to `/config/www/` and add the resource `/local/shutter-control-card.js` (JavaScript module) in Settings → Dashboards → Resources.
+
+## Upgrading from 0.x (Shutter Card)
+
+Version 2.0.0 renames the card from **Shutter Card** to **Shutter Control Card**, because the name
+`shutter-card` is used by another, older card. The old name is **not** kept as an alias,
+so existing dashboards must be updated once:
+
+1. **Change the type** in every card: `type: custom:shutter-card` → `type: custom:shutter-control-card`.
+   All other options (`entity`, `name`, `style`, `lang`) stay exactly the same.
+2. **Reinstall from the new repository:** in HACS / Marketplace remove *Shutter Card* (old repository
+   `airox2001/shutter-card`) and install *Shutter Control Card*. Until it is in the catalog, add it as a
+   custom repository with the new URL `https://github.com/airox2001/shutter-control-card` (category **Dashboard**).
+3. **Manual install only:** the file and the resource change too: `/local/shutter-card.js` →
+   `/local/shutter-control-card.js`. Remove the old resource, add the new one, then reload the browser.
 
 ## Configuration
 
 The card is set up in YAML. In a dashboard: Add card → Manual, then paste:
 
 ```yaml
-type: custom:shutter-card
+type: custom:shutter-control-card
 entity: cover.living_room
 name: Living room      # optional
 style: futuristic      # futuristic, industrial, sport, glass, cyber
@@ -71,11 +85,11 @@ type: grid
 columns: 2
 square: false
 cards:
-  - type: custom:shutter-card
+  - type: custom:shutter-control-card
     entity: cover.living_room
     style: futuristic
     lang: en
-  - type: custom:shutter-card
+  - type: custom:shutter-control-card
     entity: cover.kitchen
     style: glass
     lang: en
@@ -86,7 +100,7 @@ cards:
 - The slider needs a cover that supports positions (`set_cover_position`).
   Covers without a position are shown fully open or fully closed.
 - The buttons call `cover.open_cover`, `cover.stop_cover` and `cover.close_cover`.
-- The fonts (Orbitron and Rajdhani) come from Google Fonts. Without internet the card uses the system fonts.
+- The fonts (Orbitron, Rajdhani and Righteous) are built into the card: it works offline, see [Fonts](#fonts).
 
 ---
 
@@ -104,14 +118,22 @@ futuristico, industriale, sport, vetro e cyber.
 - Un **cursore** per mandarla a qualsiasi altezza
 - Toccando la finestra o il nome si aprono i dettagli di Home Assistant
 
-**Installazione:** Impostazioni → Marketplace, cerca *Shutter Card* e installala.
-Se non c'è ancora, aggiungila da link (**Add from link**) con `https://github.com/airox2001/shutter-card` (tipo: Dashboard).
+**Installazione:** Impostazioni → Marketplace, cerca *Shutter Control Card* e installala.
+Se non c'è ancora, aggiungila da link (**Add from link**) con `https://github.com/airox2001/shutter-control-card` (tipo: Dashboard).
 Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
+
+**Aggiornare dalla 0.x (Shutter Card):** dalla versione 2.0.0 la scheda si chiama **Shutter Control Card**
+(il nome `shutter-card` è usato da un'altra scheda, più vecchia) e il vecchio nome non funziona più:
+
+1. In ogni scheda cambia il tipo: `type: custom:shutter-card` → `type: custom:shutter-control-card`; le altre opzioni restano uguali.
+2. In HACS / Marketplace rimuovi *Shutter Card* e installa *Shutter Control Card*; finché non è nel catalogo
+   aggiungila come repository personalizzato con `https://github.com/airox2001/shutter-control-card` (categoria **Dashboard**).
+3. Solo installazione manuale: la risorsa cambia da `/local/shutter-card.js` a `/local/shutter-control-card.js`.
 
 **Configurazione:** nella dashboard Aggiungi scheda → Manuale, poi incolla:
 
 ```yaml
-type: custom:shutter-card
+type: custom:shutter-control-card
 entity: cover.soggiorno
 name: Soggiorno        # facoltativo
 style: futuristic      # futuristic, industrial, sport, glass, cyber
@@ -120,6 +142,11 @@ style: futuristic      # futuristic, industrial, sport, glass, cyber
 Le scritte sono in italiano; con `lang: en` diventano in inglese.
 Il cursore funziona con le tapparelle che hanno la posizione; le altre si vedono tutte aperte o tutte chiuse.
 
+## Fonts
+
+The card works fully offline: it makes no request to Google Fonts or any other server.
+The Orbitron, Rajdhani and Righteous fonts (latin subset) are embedded in `shutter-control-card.js`. They are licensed under the SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
+
 ## License
 
-MIT
+MIT (code), see [LICENSE](LICENSE). The embedded fonts: SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
