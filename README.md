@@ -38,10 +38,10 @@ The card reads this from `sun.sun`, which Home Assistant has by default.
 
 ## Installation
 
-**Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *Shutter Control Card* and install it.
-If it is not in the catalog yet, use **Add from link** with `https://github.com/airox2001/shutter-control-card` (type: Dashboard).
+Search for **Shutter Control Card** in HACS / Marketplace and install it:
 
-**HACS (2026.10 and older):** HACS → ⋮ → Custom repositories → `https://github.com/airox2001/shutter-control-card`, category **Dashboard**, then install *Shutter Control Card*.
+- **Home Assistant Marketplace (2026.11 and newer):** Settings → Marketplace, search for *Shutter Control Card* and install it.
+- **HACS (2026.10 and older):** open HACS, search for *Shutter Control Card* and download it.
 
 **Manual:** copy `shutter-control-card.js` to `/config/www/` and add the resource `/local/shutter-control-card.js` (JavaScript module) in Settings → Dashboards → Resources.
 
@@ -54,8 +54,7 @@ so existing dashboards must be updated once:
 1. **Change the type** in every card: `type: custom:shutter-card` → `type: custom:shutter-control-card`.
    All other options (`entity`, `name`, `style`, `lang`) stay exactly the same.
 2. **Reinstall from the new repository:** in HACS / Marketplace remove *Shutter Card* (old repository
-   `airox2001/shutter-card`) and install *Shutter Control Card*. Until it is in the catalog, add it as a
-   custom repository with the new URL `https://github.com/airox2001/shutter-control-card` (category **Dashboard**).
+   `airox2001/shutter-card`) and install *Shutter Control Card* (search for it in HACS / Marketplace).
 3. **Manual install only:** the file and the resource change too: `/local/shutter-card.js` →
    `/local/shutter-control-card.js`. Remove the old resource, add the new one, then reload the browser.
 
@@ -78,6 +77,8 @@ lang: en               # it (default) or en
 | `style` | `futuristic` | `futuristic`, `industrial`, `sport`, `glass` or `cyber` |
 | `lang` | `it` | Language of the labels: `it` or `en` |
 
+If you pick the card from the card list instead, it starts with your first `cover` entity already filled in.
+
 ### Several shutters
 
 ```yaml
@@ -99,6 +100,8 @@ cards:
 
 - The slider needs a cover that supports positions (`set_cover_position`).
   Covers without a position are shown fully open or fully closed.
+- If the `entity` does not exist (a typo, or a renamed cover), the card says *Entity not found: cover.xxx*
+  (*Entità non trovata* in Italian) and shows the shutter by itself as soon as the entity appears.
 - The buttons call `cover.open_cover`, `cover.stop_cover` and `cover.close_cover`.
 - The fonts (Orbitron, Rajdhani and Righteous) are built into the card: it works offline, see [Fonts](#fonts).
 
@@ -118,16 +121,14 @@ futuristico, industriale, sport, vetro e cyber.
 - Un **cursore** per mandarla a qualsiasi altezza
 - Toccando la finestra o il nome si aprono i dettagli di Home Assistant
 
-**Installazione:** Impostazioni → Marketplace, cerca *Shutter Control Card* e installala.
-Se non c'è ancora, aggiungila da link (**Add from link**) con `https://github.com/airox2001/shutter-control-card` (tipo: Dashboard).
-Con HACS (Home Assistant 2026.10 e precedenti): HACS → ⋮ → Repository personalizzati, stesso link, categoria **Dashboard**.
+**Installazione:** cerca **Shutter Control Card** in HACS / Marketplace e installala
+(Impostazioni → Marketplace da Home Assistant 2026.11; con HACS, nelle versioni precedenti, apri HACS e cercala).
 
 **Aggiornare dalla 0.x (Shutter Card):** dalla versione 2.0.0 la scheda si chiama **Shutter Control Card**
 (il nome `shutter-card` è usato da un'altra scheda, più vecchia) e il vecchio nome non funziona più:
 
 1. In ogni scheda cambia il tipo: `type: custom:shutter-card` → `type: custom:shutter-control-card`; le altre opzioni restano uguali.
-2. In HACS / Marketplace rimuovi *Shutter Card* e installa *Shutter Control Card*; finché non è nel catalogo
-   aggiungila come repository personalizzato con `https://github.com/airox2001/shutter-control-card` (categoria **Dashboard**).
+2. In HACS / Marketplace rimuovi *Shutter Card*, poi cerca e installa *Shutter Control Card*.
 3. Solo installazione manuale: la risorsa cambia da `/local/shutter-card.js` a `/local/shutter-control-card.js`.
 
 **Configurazione:** nella dashboard Aggiungi scheda → Manuale, poi incolla:
@@ -141,6 +142,8 @@ style: futuristic      # futuristic, industrial, sport, glass, cyber
 
 Le scritte sono in italiano; con `lang: en` diventano in inglese.
 Il cursore funziona con le tapparelle che hanno la posizione; le altre si vedono tutte aperte o tutte chiuse.
+Se l'entità non esiste (errore di battitura o tapparella rinominata) la scheda scrive *Entità non trovata: cover.xxx*
+e torna normale da sola quando l'entità c'è.
 
 ## Fonts
 
@@ -149,4 +152,4 @@ The Orbitron, Rajdhani and Righteous fonts (latin subset) are embedded in `shutt
 
 ## License
 
-MIT (code), see [LICENSE](LICENSE). The embedded fonts: SIL Open Font License 1.1, see [OFL.txt](OFL.txt).
+MIT for the code (see [LICENSE](LICENSE)), SIL Open Font License 1.1 for the fonts (see [OFL.txt](OFL.txt)).
